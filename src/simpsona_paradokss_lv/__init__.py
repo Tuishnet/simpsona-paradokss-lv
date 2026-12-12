@@ -17,6 +17,8 @@ def fill_nan(df):
 def atstat_tikai_absolventus(df):
     df = df[df["raditajs"] == "Absolventi"]
     df = df.reset_index(drop=True)
+    GADI = [str(g) for g in range(2015, 2026)]
+    df = df.astype({col: int for col in GADI})
     return df
 def delete_raditajs_statuss_limenis(df):
     df = df.drop(columns=["raditajs", "statuss", "limenis"])
