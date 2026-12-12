@@ -81,12 +81,25 @@ def stingrais_paradokss(Δp_g, ΔP):
 def vajinatais_paradokss(Δp_g, ΔP):
     return ((Δp_g.abs() < ε).all() and abs(ΔP) >= ε) or (((Δp_g > 0).all() or (Δp_g < 0).all()) and abs(ΔP) < ε)
 
+def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
+    Δp_g = p_g[g1] - p_g[g0]
+    Δw_g = w_g[g1] - w_g[g0]
+    w̄_g = (w_g[g1] + w_g[g0])/2
+    p̄_g = (p_g[g1] + p_g[g0])/2
+    tabula_grupas = pd.DataFrame({
+    "p_2015": p_g[g0],
+    "p_2025": p_g[g1],
+    "Δp_g": Δp_g,
+    "w_2015": w_g[g0],
+    "w_2025": w_g[g1],
+    "Δw_g": Δw_g,
+    "E_I_g": w̄_g * Δp_g,
+    "E_S_g": p̄_g * Δw_g,
+    })
+    return (tabula_grupas*100).round(2)
+
+
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
-    p_g, w_g, P = aprekinat_ipatsvarus(dati)
-    Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
-    print("Stingrais:", stingrais_paradokss(Δp_g, ΔP))
-    print("Vājinātais:", vajinatais_paradokss(Δp_g, ΔP))
-    print(round(ΔP*100, 2), round(E_I*100, 2), round(E_S*100, 2))
 if __name__ == "__main__":
     main()
