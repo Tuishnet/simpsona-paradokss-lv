@@ -25,7 +25,10 @@ def citurneklasificetas_check(df):
     citur = df[df["grupa"] == "Citur neklasificētās tematiskās grupas"]
     assert citur["2015"].sum() == 0, "2015. gadā grupā Citur ir absolventi"
     assert citur["2025"].sum() == 0, "2025. gadā grupā Citur ir absolventi"
-
+def delete_citur_neklasificetas(df):
+    df = df[df["grupa"] != "Citur neklasificētās tematiskās grupas"]
+    df = df.reset_index(drop=True)
+    return df
 
 def main() -> None:
     print("Laipni lūdzam ...")
@@ -35,6 +38,7 @@ def main() -> None:
     dati = atstat_tikai_absolventus(dati)
     dati = delete_raditajs_statuss_limenis(dati)
     citurneklasificetas_check(dati)
+    dati = delete_citur_neklasificetas(dati)
     print(dati)
 if __name__ == "__main__":
     main()
