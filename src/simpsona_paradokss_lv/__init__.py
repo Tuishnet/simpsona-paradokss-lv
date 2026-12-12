@@ -86,7 +86,7 @@ def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
     Δw_g = w_g[g1] - w_g[g0]
     w̄_g = (w_g[g1] + w_g[g0])/2
     p̄_g = (p_g[g1] + p_g[g0])/2
-    tabula_grupas = pd.DataFrame({
+    tab_grupas = pd.DataFrame({
     "p_2015": p_g[g0],
     "p_2025": p_g[g1],
     "Δp_g": Δp_g,
@@ -96,21 +96,28 @@ def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
     "E_I_g": w̄_g * Δp_g,
     "E_S_g": p̄_g * Δw_g,
     })
-    return (tabula_grupas*100).round(2)
+    return (tab_grupas*100).round(2)
 def tabula_kopa(P, E_I, E_S, g0="2015", g1="2025"):
-    tabula_kopa = pd.DataFrame({
+    tab_kopa = pd.DataFrame({
         "P_2015": P[g0],
         "P_2025": P[g1],
         "ΔP": P[g1]-P[g0],
         "E_I": E_I,
         "E_S": E_S,
     }, index=["Pavisam"])
-    return (tabula_kopa * 100).round(2)
+    return (tab_kopa * 100).round(2)
+def saglabat_tabulas(tab_grupas, tab_kopa):
+    mape = Path("Rezultati")
+    mape.mkdir(exist_ok=True)
+    tab_grupas.to_excel(mape / "tabula_grupas.xlsx")
+    tab_kopa.to_excel(mape / "tabula_kopa.xlsx")
 
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
     p_g, w_g, P = aprekinat_ipatsvarus(dati)
     Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
-    print(tabula_kopa(P, E_I, E_S))
+    tab_grupas = tabula_grupas(p_g, w_g)
+    tab_kopa = tabula_kopa(P, E_I, E_S)
+    saglabat_tabulas(tab_grupas, tab_kopa)
 if __name__ == "__main__":
     main()
