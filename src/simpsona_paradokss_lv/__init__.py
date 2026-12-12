@@ -78,11 +78,15 @@ def dekompozicija(p_g, w_g, P, g0="2015", g1="2025"):
     return Δp_g, ΔP, E_I, E_S
 def stingrais_paradokss(Δp_g, ΔP):
     return ((Δp_g > 0).all() and ΔP < 0) or ((Δp_g < 0).all() and ΔP > 0)
+def vajinatais_paradokss(Δp_g, ΔP):
+    return ((Δp_g.abs() < ε).all() and abs(ΔP) >= ε) or (((Δp_g > 0).all() or (Δp_g < 0).all()) and abs(ΔP) < ε)
 
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
     p_g, w_g, P = aprekinat_ipatsvarus(dati)
     Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
+    print("Stingrais:", stingrais_paradokss(Δp_g, ΔP))
+    print("Vājinātais:", vajinatais_paradokss(Δp_g, ΔP))
     print(round(ΔP*100, 2), round(E_I*100, 2), round(E_S*100, 2))
 if __name__ == "__main__":
     main()
