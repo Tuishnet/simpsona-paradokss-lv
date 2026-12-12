@@ -31,10 +31,15 @@ def delete_citur_neklasificetas(df):
     df = df[df["grupa"] != "Citur neklasificētās tematiskās grupas"]
     df = df.reset_index(drop=True)
     return df
-def sum_check(df):
+def sum_checks(df):
     grupas = df[df["grupa"] != "Pavisam"].groupby("dzimums")[GADI].sum()
     kopa = df[df["grupa"] == "Pavisam"].set_index("dzimums")[GADI]
     assert grupas.sort_index().equals(kopa.sort_index()), "Grupu summa nesakrīt ar Pavisam"
+    man = df[df["dzimums"] == "Vīrieši"].set_index("grupa")[GADI]
+    woman = df[df["dzimums"] == "Sievietes"].set_index("grupa")[GADI]
+    man_and_woman = man+woman
+    kopa = df[df["dzimums"] == "Pavisam"].set_index("grupa")[GADI]
+    assert man_and_woman.sort_index().equals(kopa.sort_index())
 
 def main() -> None:
     print("Laipni lūdzam ...")
@@ -45,7 +50,7 @@ def main() -> None:
     dati = delete_raditajs_statuss_limenis(dati)
     citurneklasificetas_check(dati)
     dati = delete_citur_neklasificetas(dati)
-    sum_check(dati)
+    sum_checks(dati)
     print(dati)
 if __name__ == "__main__":
     main()
