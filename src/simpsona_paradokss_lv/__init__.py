@@ -12,7 +12,7 @@ def rename_columns(df):
                             "Unnamed: 4": "limenis"})
     return df
 def fill_nan(df):
-    df[[ "raditajs", "dzimums", "grupa", "statuss", "limenis" ]] = df[[ "raditajs", "dzimums", "grupa", "statuss", "limenis" ]].ffill()
+    df[[ "raditajs", "dzimums"]] = df[[ "raditajs", "dzimums"]].ffill()
     return df
 def main() -> None:
     print("Laipni lūdzam ...")
