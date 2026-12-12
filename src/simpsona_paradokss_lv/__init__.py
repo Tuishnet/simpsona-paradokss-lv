@@ -39,18 +39,23 @@ def sum_checks(df):
     woman = df[df["dzimums"] == "Sievietes"].set_index("grupa")[GADI]
     man_and_woman = man+woman
     kopa = df[df["dzimums"] == "Pavisam"].set_index("grupa")[GADI]
-    assert man_and_woman.sort_index().equals(kopa.sort_index())
+    assert man_and_woman.sort_index().equals(kopa.sort_index()), "Vīrieši + sievietes ≠ Pavisam"
+
+def aprekinat_ipatsvarus(df):
+    N_tab = df[df["dzimums"] == "Pavisam"].set_index("grupa")[GADI]
+    S_tab = df[df["dzimums"] == "Sievietes"].set_index("grupa")[GADI]
+    N = N_tab.loc["Pavisam"]
+    N_g = N_tab.drop("Pavisam")
+    S = S_tab.loc["Pavisam"]
+    S_g = S_tab.drop("Pavisam")
+    p_g = S_g / N_g
+    w_g = N_g / N
+    P = S / N
+    assert ((w_g.sum() - 1).abs() < 1e-9).all(), "Svaru summa ≠ 1"
+    assert (((w_g * p_g).sum() - P).abs() < 1e-9).all()
+    return p_g, w_g, P
 
 def main() -> None:
-    print("Laipni lūdzam ...")
-    dati = nolasit_datus(Path("Tabula ar datiem.xlsx"))
-    dati = rename_columns(dati)
-    dati = fill_nan(dati)
-    dati = atstat_tikai_absolventus(dati)
-    dati = delete_raditajs_statuss_limenis(dati)
-    citurneklasificetas_check(dati)
-    dati = delete_citur_neklasificetas(dati)
-    sum_checks(dati)
-    print(dati)
+
 if __name__ == "__main__":
     main()
