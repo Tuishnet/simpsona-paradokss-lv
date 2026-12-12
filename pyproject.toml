@@ -1,7 +1,7 @@
 [project]
 name = "simpsona-paradokss-lv"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simpsona paradokss Latvijas augstākās izglītības dzimumu statistikā"
 readme = "README.md"
 authors = [
     { name = "Mykhailo", email = "tuish.net@gmail.com" }
