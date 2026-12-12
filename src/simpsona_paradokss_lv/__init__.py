@@ -97,9 +97,20 @@ def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
     "E_S_g": p̄_g * Δw_g,
     })
     return (tabula_grupas*100).round(2)
-
+def tabula_kopa(P, E_I, E_S, g0="2015", g1="2025"):
+    tabula_kopa = pd.DataFrame({
+        "P_2015": P[g0],
+        "P_2025": P[g1],
+        "ΔP": P[g1]-P[g0],
+        "E_I": E_I,
+        "E_S": E_S,
+    }, index=["Pavisam"])
+    return (tabula_kopa * 100).round(2)
 
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
+    p_g, w_g, P = aprekinat_ipatsvarus(dati)
+    Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
+    print(tabula_kopa(P, E_I, E_S))
 if __name__ == "__main__":
     main()
