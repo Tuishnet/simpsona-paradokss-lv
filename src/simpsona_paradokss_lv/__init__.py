@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+import matplotlib.pyplot as plt
 
 ε = 0.003
 GADI = [str(g) for g in range(2015, 2026)]
@@ -112,12 +113,17 @@ def saglabat_tabulas(tab_grupas, tab_kopa):
     tab_grupas.to_excel(mape / "tabula_grupas.xlsx")
     tab_kopa.to_excel(mape / "tabula_kopa.xlsx")
 
+def grafiks_P(P, mape):
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.plot(GADI, P * 100, marker="o")
+    ax.set_xlabel("Gads")
+    ax.set_ylabel("Sieviešu īpatsvars, %")
+    fig.savefig(mape / "grafiks_P.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
     p_g, w_g, P = aprekinat_ipatsvarus(dati)
-    Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
-    tab_grupas = tabula_grupas(p_g, w_g)
-    tab_kopa = tabula_kopa(P, E_I, E_S)
-    saglabat_tabulas(tab_grupas, tab_kopa)
+    grafiks_P(P, Path("Rezultati"))
 if __name__ == "__main__":
     main()
