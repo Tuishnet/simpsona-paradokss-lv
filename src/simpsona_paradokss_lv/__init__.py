@@ -138,6 +138,16 @@ def grafiks_w_g(w_g, mape):
     ax.set_xlabel("Gads")
     fig.savefig(mape / "grafiks_w_g.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
+def grafiks_dekompozicija(tab_grupas, mape):
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    tab_grupas[["E_I_g", "E_S_g"]].rename(columns={
+        "E_I_g": "Iekšgrupu efekts",
+        "E_S_g": "Struktūras efekts",
+    }).plot.barh(ax=ax)
+    ax.set_xlabel("Ieguldījums ΔP, pp")
+    ax.axvline(0, color="black", linewidth=0.8)
+    fig.savefig(mape / "grafiks_E_I_E_S.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
 
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
