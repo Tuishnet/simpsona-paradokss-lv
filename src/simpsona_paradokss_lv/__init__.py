@@ -120,10 +120,20 @@ def grafiks_P(P, mape):
     ax.set_ylabel("Sieviešu īpatsvars, %")
     fig.savefig(mape / "grafiks_P.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
+def grafiks_p_g(p_g, mape):
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for grupa in p_g.index:
+        ax.plot(GADI, p_g.loc[grupa]*100, marker="o", label=grupa)
+    ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=8)
+    ax.set_ylabel("Sieviešu īpatsvars, %")
+    ax.set_xlabel("Gads")
+    fig.savefig(mape / "grafiks_p_g.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
 
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
     p_g, w_g, P = aprekinat_ipatsvarus(dati)
     grafiks_P(P, Path("Rezultati"))
+    grafiks_p_g(p_g, Path("Rezultati"))
 if __name__ == "__main__":
     main()
