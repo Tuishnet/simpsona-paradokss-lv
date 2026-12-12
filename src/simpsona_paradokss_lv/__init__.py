@@ -14,11 +14,15 @@ def rename_columns(df):
 def fill_nan(df):
     df[[ "raditajs", "dzimums"]] = df[[ "raditajs", "dzimums"]].ffill()
     return df
+def atstat_tikai_absolventus(df):
+    df = df[df["raditajs"] == "Absolventi"]
+    return df
 def main() -> None:
     print("Laipni lūdzam ...")
     dati = nolasit_datus(Path("Tabula ar datiem.xlsx"))
     dati = rename_columns(dati)
     dati = fill_nan(dati)
+    dati = atstat_tikai_absolventus(dati)
     print(dati)
 if __name__ == "__main__":
     main()
