@@ -16,10 +16,12 @@ def fill_nan(df):
     return df
 def atstat_tikai_absolventus(df):
     df = df[df["raditajs"] == "Absolventi"]
+    df = df.reset_index(drop=True)
     return df
 def delete_raditajs_statuss_limenis(df):
     df = df.drop(columns=["raditajs", "statuss", "limenis"])
     return df
+
 def main() -> None:
     print("Laipni lūdzam ...")
     dati = nolasit_datus(Path("Tabula ar datiem.xlsx"))
