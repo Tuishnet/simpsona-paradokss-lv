@@ -40,7 +40,18 @@ def sum_checks(df):
     man_and_woman = man+woman
     kopa = df[df["dzimums"] == "Pavisam"].set_index("grupa")[GADI]
     assert man_and_woman.sort_index().equals(kopa.sort_index()), "Vīrieši + sievietes ≠ Pavisam"
-
+def gatavi_dati(cels):
+    df = nolasit_datus(cels)
+    df = rename_columns(df)
+    df = fill_nan(df)
+    df = atstat_tikai_absolventus(df)
+    df = delete_raditajs_statuss_limenis(df)
+    citurneklasificetas_check(df)
+    df = delete_citur_neklasificetas(df)
+    sum_checks(df)
+    dati = df
+    return dati
+    
 def aprekinat_ipatsvarus(df):
     N_tab = df[df["dzimums"] == "Pavisam"].set_index("grupa")[GADI]
     S_tab = df[df["dzimums"] == "Sievietes"].set_index("grupa")[GADI]
@@ -54,8 +65,21 @@ def aprekinat_ipatsvarus(df):
     assert ((w_g.sum() - 1).abs() < 1e-9).all(), "Svaru summa ≠ 1"
     assert (((w_g * p_g).sum() - P).abs() < 1e-9).all()
     return p_g, w_g, P
+def dekompozicija(p_g, w_g, P, g0="2015", g1="2025"):
+    Δp_g = p_g[g1] - p_g[g0]
+    ΔP = P[g1] - P[g0]
+    Δw_g = w_g[g1] - w_g[g0]
+    w̄_g = (w_g[g1] + w_g[g0])/2
+    p̄_g = (p_g[g1] + p_g[g0])/2
+    E_I = (w̄_g*Δp_g).sum()
+    E_S = (p̄_g*Δw_g).sum()
+    assert abs((E_I+E_S)-ΔP) < 1e-9, "E_I + E_S ≠ ΔP"
+    return Δp_g, ΔP, E_I, E_S
 
 def main() -> None:
-
+    dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
+    p_g, w_g, P = aprekinat_ipatsvarus(dati)
+    Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
+    print(round(ΔP*100, 2), round(E_I*100, 2), round(E_S*100, 2))
 if __name__ == "__main__":
     main()
