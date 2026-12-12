@@ -150,10 +150,17 @@ def grafiks_dekompozicija(tab_grupas, mape):
     plt.close(fig)
 
 def main() -> None:
-    dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
+    mape = Path("Rezultati")
+    dati = gatavi_dati("Tabula ar datiem.xlsx")
     p_g, w_g, P = aprekinat_ipatsvarus(dati)
-    grafiks_P(P, Path("Rezultati"))
-    grafiks_p_g(p_g, Path("Rezultati"))
-    grafiks_w_g(w_g, Path("Rezultati"))
-if __name__ == "__main__":
-    main()
+    Δp_g, ΔP, E_I, E_S = dekompozicija(p_g, w_g, P)
+    print(stingrais_paradokss)
+    print(vajinatais_paradokss)
+    tab1 = tabula_grupas(p_g, w_g)
+    tab2 = tabula_kopa(P, E_I, E_S)
+    saglabat_tabulas(tab1, tab2)
+    grafiks_P(P, mape)
+    grafiks_p_g(p_g, mape)
+    grafiks_w_g(w_g, mape)
+    grafiks_dekompozicija(tab1, mape)
+    print("Gatavs", mape)
