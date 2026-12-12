@@ -21,6 +21,11 @@ def atstat_tikai_absolventus(df):
 def delete_raditajs_statuss_limenis(df):
     df = df.drop(columns=["raditajs", "statuss", "limenis"])
     return df
+def citurneklasificetas_check(df):
+    citur = df[df["grupa"] == "Citur neklasificētās tematiskās grupas"]
+    assert citur["2015"].sum() == 0, "2015. gadā grupā Citur ir absolventi"
+    assert citur["2025"].sum() == 0, "2025. gadā grupā Citur ir absolventi"
+
 
 def main() -> None:
     print("Laipni lūdzam ...")
@@ -29,6 +34,7 @@ def main() -> None:
     dati = fill_nan(dati)
     dati = atstat_tikai_absolventus(dati)
     dati = delete_raditajs_statuss_limenis(dati)
+    citurneklasificetas_check(dati)
     print(dati)
 if __name__ == "__main__":
     main()
