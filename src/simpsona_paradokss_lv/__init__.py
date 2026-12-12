@@ -1,6 +1,8 @@
 from pathlib import Path
 import pandas as pd
 
+ε = 0.003
+GADI = [str(g) for g in range(2015, 2026)]
 def nolasit_datus(cels):
     df = pd.read_excel(cels, sheet_name="IGA040", header=2, nrows=60)
     return df
@@ -19,7 +21,6 @@ def atstat_tikai_absolventus(df):
     df = df.reset_index(drop=True)
     df[GADI] = df[GADI].astype(int)
     return df
-GADI = [str(g) for g in range(2015, 2026)]
 def delete_raditajs_statuss_limenis(df):
     df = df.drop(columns=["raditajs", "statuss", "limenis"])
     return df
@@ -51,7 +52,7 @@ def gatavi_dati(cels):
     sum_checks(df)
     dati = df
     return dati
-    
+
 def aprekinat_ipatsvarus(df):
     N_tab = df[df["dzimums"] == "Pavisam"].set_index("grupa")[GADI]
     S_tab = df[df["dzimums"] == "Sievietes"].set_index("grupa")[GADI]
@@ -75,6 +76,8 @@ def dekompozicija(p_g, w_g, P, g0="2015", g1="2025"):
     E_S = (p̄_g*Δw_g).sum()
     assert abs((E_I+E_S)-ΔP) < 1e-9, "E_I + E_S ≠ ΔP"
     return Δp_g, ΔP, E_I, E_S
+def stingrais_paradokss(Δp_g, ΔP):
+    return ((Δp_g > 0).all() and ΔP < 0) or ((Δp_g < 0).all() and ΔP > 0)
 
 def main() -> None:
     dati = gatavi_dati(Path("Tabula ar datiem.xlsx"))
