@@ -1,6 +1,6 @@
 from pathlib import Path
-import pandas as pd
-import matplotlib.pyplot as plt
+lazy import pandas as pd
+lazy import matplotlib.pyplot as plt
 
 ε = 0.003
 GADI = [str(g) for g in range(2015, 2026)]
