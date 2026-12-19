@@ -10,9 +10,4 @@ wheels/
 .venv
 
 .DS_Store
-Rezultati/tabula_grupas.xlsx
-Rezultati/tabula_kopa.xlsx
-Rezultati/grafiks_E_I_E_S.png
-Rezultati/grafiks_p_g.png
-Rezultati/grafiks_P.png
-Rezultati/grafiks_w_g.png
+Rezultati/
