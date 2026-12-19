@@ -204,7 +204,3 @@ def main() -> None:
     grafiks_w_g(w_g, mape)
     grafiks_dekompozicija(tab1, mape)
     print("Gatavs Mape:", mape)
-
-
-if __name__ == "__main__":
-    main()
