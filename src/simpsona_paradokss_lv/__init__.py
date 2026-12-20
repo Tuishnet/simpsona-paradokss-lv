@@ -111,8 +111,6 @@ def vajinatais_paradokss(Δp_g, ΔP):
 def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
     Δp_g = p_g[g1] - p_g[g0]
     Δw_g = w_g[g1] - w_g[g0]
-    w̄_g = (w_g[g1] + w_g[g0])/2
-    p̄_g = (p_g[g1] + p_g[g0])/2
     tab_grupas = pd.DataFrame({
     "p_2015": p_g[g0],
     "p_2025": p_g[g1],
@@ -120,8 +118,6 @@ def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
     "w_2015": w_g[g0],
     "w_2025": w_g[g1],
     "Δw_g": Δw_g,
-    "E_I_g": w̄_g * Δp_g,
-    "E_S_g": p̄_g * Δw_g,
     })
     return (tab_grupas*100).round(2)
 
@@ -174,20 +170,6 @@ def grafiks_w_g(w_g, mape):
     plt.close(fig)
 
 
-def grafiks_dekompozicija(tab_grupas, mape):
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    tab_grupas[["E_I_g", "E_S_g"]].rename(columns={
-        "E_I_g": "Iekšgrupu efekts",
-        "E_S_g": "Struktūras efekts",
-    }).plot.barh(ax=ax)
-    ax.set_xlabel("Ieguldījums ΔP, pp")
-    ax.invert_yaxis()
-    ax.set_ylabel("")
-    ax.axvline(0, color="black", linewidth=0.8)
-    fig.savefig(mape / "grafiks_E_I_E_S.png", dpi=200, bbox_inches="tight")
-    plt.close(fig)
-
-
 def main() -> None:
     mape = Path("Rezultati")
     mape.mkdir(exist_ok=True)
@@ -202,5 +184,4 @@ def main() -> None:
     grafiks_P(P, mape)
     grafiks_p_g(p_g, mape)
     grafiks_w_g(w_g, mape)
-    grafiks_dekompozicija(tab1, mape)
     print("Gatavs Mape:", mape)

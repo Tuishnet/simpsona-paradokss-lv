@@ -26,11 +26,10 @@ Grafiki:
 - `grafiks_P.png` – sieviešu īpatsvars visu absolventu vidū 2015–2025
 - `grafiks_p_g.png` – sieviešu īpatsvars katrā tematiskajā grupā 2015–2025
 - `grafiks_w_g.png` – tematisko grupu īpatsvars absolventu skaitā 2015–2025
-- `grafiks_E_I_E_S.png` – grupu ieguldījums iekšgrupu un struktūras efektā (2015 pret 2025)
 
 Tabulas:
 
-- `tabula_grupas.xlsx` – rādītāji pa grupām (p_g, w_g, to izmaiņas, E_I_g, E_S_g)
+- `tabula_grupas.xlsx` – rādītāji pa grupām (p_g, w_g, to izmaiņas)
 - `tabula_kopa.xlsx` – kopējie rādītāji (P, ΔP, E_I, E_S)
 
 ## Autors
