@@ -168,7 +168,7 @@ def grafiks_w_g(w_g, mape):
     for grupa in w_g.index:
         ax.plot(GADI, w_g.loc[grupa]*100, marker="o", label=grupa)
     ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=8)
-    ax.set_ylabel("Grupas īpatsvars absolventu skaitā, %")
+    ax.set_ylabel("Grupas svars, %")
     ax.set_xlabel("Gads")
     fig.savefig(mape / "grafiks_w_g.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
