@@ -112,11 +112,11 @@ def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
     Δp_g = p_g[g1] - p_g[g0]
     Δw_g = w_g[g1] - w_g[g0]
     tab_grupas = pd.DataFrame({
-    "p_2015": p_g[g0],
-    "p_2025": p_g[g1],
+    f"p_{g0}": p_g[g0],
+    f"p_{g1}": p_g[g1],
     "Δp_g": Δp_g,
-    "w_2015": w_g[g0],
-    "w_2025": w_g[g1],
+    f"w_{g0}": w_g[g0],
+    f"w_{g1}": w_g[g1],
     "Δw_g": Δw_g,
     })
     return (tab_grupas*100).round(2)
@@ -124,8 +124,8 @@ def tabula_grupas(p_g, w_g, g0="2015", g1="2025"):
 
 def tabula_kopa(P, E_I, E_S, g0="2015", g1="2025"):
     tab_kopa = pd.DataFrame({
-        "P_2015": P[g0],
-        "P_2025": P[g1],
+        f"P_{g0}": P[g0],
+        f"P_{g1}": P[g1],
         "ΔP": P[g1]-P[g0],
         "E_I": E_I,
         "E_S": E_S,
@@ -148,27 +148,17 @@ def grafiks_P(P, mape):
     plt.close(fig)
 
 
-def grafiks_p_g(p_g, mape):
+# Funkciju, apvienojot autora grafiks_p_g un grafiks_w_g, izveidoja MI
+# (Anthropic, Claude Opus 5.6, 23.12.2026.)
+def grafiks_grupas(tabula, y_nosaukums, fails, mape):
     fig, ax = plt.subplots(figsize=(8, 4.5))
-    for grupa in p_g.index:
-        ax.plot(GADI, p_g.loc[grupa]*100, marker="o", label=grupa)
+    for grupa in tabula.index:
+        ax.plot(GADI, tabula.loc[grupa]*100, marker="o", label=grupa)
     ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=8)
-    ax.set_ylabel("Sieviešu īpatsvars, %")
+    ax.set_ylabel(y_nosaukums)
     ax.set_xlabel("Gads")
-    fig.savefig(mape / "grafiks_p_g.png", dpi=200, bbox_inches="tight")
+    fig.savefig(mape / fails, dpi=200, bbox_inches="tight")
     plt.close(fig)
-
-
-def grafiks_w_g(w_g, mape):
-    fig, ax = plt.subplots(figsize=(8, 4.5))
-    for grupa in w_g.index:
-        ax.plot(GADI, w_g.loc[grupa]*100, marker="o", label=grupa)
-    ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=8)
-    ax.set_ylabel("Grupas svars, %")
-    ax.set_xlabel("Gads")
-    fig.savefig(mape / "grafiks_w_g.png", dpi=200, bbox_inches="tight")
-    plt.close(fig)
-
 
 def main() -> None:
     mape = Path("Rezultati")
@@ -182,6 +172,6 @@ def main() -> None:
     tab2 = tabula_kopa(P, E_I, E_S)
     saglabat_tabulas(tab1, tab2, mape)
     grafiks_P(P, mape)
-    grafiks_p_g(p_g, mape)
-    grafiks_w_g(w_g, mape)
+    grafiks_grupas(p_g, "Sieviešu īpatsvars, %", "grafiks_p_g.png", mape)
+    grafiks_grupas(w_g, "Grupas svars, %", "grafiks_w_g.png", mape)
     print("Gatavs Mape:", mape)
