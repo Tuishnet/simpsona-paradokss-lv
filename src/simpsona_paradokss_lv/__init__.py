@@ -160,6 +160,7 @@ def grafiks_grupas(tabula, y_nosaukums, fails, mape):
     fig.savefig(mape / fails, dpi=200, bbox_inches="tight")
     plt.close(fig)
 
+
 def main() -> None:
     mape = Path("Rezultati")
     mape.mkdir(exist_ok=True)
@@ -174,4 +175,4 @@ def main() -> None:
     grafiks_P(P, mape)
     grafiks_grupas(p_g, "Sieviešu īpatsvars, %", "grafiks_p_g.png", mape)
     grafiks_grupas(w_g, "Grupas svars, %", "grafiks_w_g.png", mape)
-    print("Gatavs Mape:", mape)
+    print("Gatavs! Mape:", mape)
